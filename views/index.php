@@ -9,5 +9,16 @@
     </head>
     <body>
         Home Page
+
+        <div>
+            <?php if (isset($message)) : ?>
+                <span><?= $message ?></span>
+            <?php endif ?>
+        </div>
+
+        <form action="/" method="post" enctype="multipart/form-data">
+            <input type="file" name="transactions">
+            <button type="submit">Upload</button>
+        </form>
     </body>
 </html>

@@ -34,20 +34,33 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- TODO -->
+                <?php if (!empty($transactions)): ?>
+                    <?php foreach($transactions as $transaction): ?>
+                        <tr>
+                            <td><?= App\Services\TransactionService::formatDate($transaction['date']) ?></td>
+                            <td><?= $transaction['check_number'] ?></td>
+                            <td><?= $transaction['description'] ?></td>
+                            <td>
+                                <span style="color: <?= $transaction['amount'] >= 0 ? 'green' : 'red' ?>">
+                                    <?= App\Services\TransactionService::formatDollarAmount($transaction['amount']) ?>
+                                </span>
+                            </td>
+                        </tr>
+                    <?php endforeach ?>
+                <?php endif ?>
             </tbody>
             <tfoot>
                 <tr>
                     <th colspan="3">Total Income:</th>
-                    <td><!-- TODO --></td>
+                    <td><?= App\Services\TransactionService::formatDollarAmount($totals['totalIncome'] ?? 0) ?></td>
                 </tr>
                 <tr>
                     <th colspan="3">Total Expense:</th>
-                    <td><!-- TODO --></td>
+                    <td><?= App\Services\TransactionService::formatDollarAmount($totals['totalExpense'] ?? 0) ?></td>
                 </tr>
                 <tr>
                     <th colspan="3">Net Total:</th>
-                    <td><!-- TODO --></td>
+                    <td><?= App\Services\TransactionService::formatDollarAmount($totals['netTotal'] ?? 0) ?></td>
                 </tr>
             </tfoot>
         </table>
